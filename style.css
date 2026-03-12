@@ -1,0 +1,208 @@
+/* Configurações Globais */
+:root {
+    --bg-dark: #121020; /* Fundo roxo escuro */
+    --neon-blue: #00ffff; /* Azul neon para a grade */
+    --retro-red: #ff3131; /* Vermelho para o pôr do sol e botão */
+    --retro-orange: #ff914d;
+    --retro-yellow: #ffde59;
+    --retro-teal: #00c2cb;
+    --retro-green: #38b6ff;
+    --text-color: #ffffff; /* Cor do texto principal */
+    --pixel-font: 'Courier New', Courier, monospace; /* Fonte tipo terminal/pixel */
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-dark);
+    font-family: var(--pixel-font);
+    overflow: hidden; /* Evita barras de rolagem */
+    color: var(--text-color);
+}
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    border: 10px solid var(--bg-dark); /* Borda escura externa */
+    box-sizing: border-box;
+}
+
+/* --- Área Superior: Pôr do Sol --- */
+.sunset-area {
+    flex: 1; /* Ocupa a metade superior */
+    background: linear-gradient(to bottom, #121020 0%, #2a1b4d 50%, #4a2c82 100%); /* Gradiente do céu */
+    position: relative;
+    overflow: hidden;
+}
+
+.sun {
+    width: 250px;
+    height: 250px;
+    background: linear-gradient(to bottom, var(--retro-orange), var(--retro-red));
+    border-radius: 50%;
+    position: absolute;
+    bottom: -100px; /* Metade para fora da área */
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 50px rgba(255, 49, 49, 0.7); /* Brilho do sol */
+}
+
+.horizon-lines {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.line {
+    height: 15px;
+    width: 100%;
+    margin-bottom: 2px;
+}
+
+/* Cores das linhas horizontais */
+.line.red { background-color: var(--retro-red); }
+.line.orange { background-color: var(--retro-orange); }
+.line.yellow { background-color: var(--retro-yellow); }
+.line.teal { background-color: var(--retro-teal); }
+.line.green { background-color: var(--retro-green); }
+
+/* --- Área Inferior: Grade Neon --- */
+.grid-area {
+    flex: 1; /* Ocupa a metade inferior */
+    background-color: #0d0b1a; /* Roxo ligeiramente mais escuro */
+    position: relative;
+    perspective: 300px; /* Efeito de perspectiva para a grade */
+}
+
+.neon-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(var(--neon-blue) 1px, transparent 1px),
+        linear-gradient(90deg, var(--neon-blue) 1px, transparent 1px);
+    background-size: 50px 50px; /* Tamanho dos quadrados da grade */
+    transform: rotateX(60deg); /* Inclina a grade para dar profundidade */
+    transform-origin: top;
+    opacity: 0.5; /* Grade ligeiramente transparente */
+}
+
+/* --- Conteúdo Centralizado --- */
+.content-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-items: 10; /* Garante que o conteúdo fique acima da grade */
+}
+
+/* Representação Simples do Joystick com CSS */
+.joystick-container {
+    margin-bottom: 30px;
+}
+
+.joystick-base {
+    width: 120px;
+    height: 100px;
+    background-color: #d9d9d9; /* Cor cinza da base */
+    border: 4px solid #b0b0b0;
+    border-radius: 10px;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.joystick-stick {
+    width: 15px;
+    height: 60px;
+    background-color: #333;
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 5px;
+}
+
+.joystick-ball {
+    width: 40px;
+    height: 40px;
+    background-color: var(--retro-red);
+    border-radius: 50%;
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 20px rgba(255, 49, 49, 0.8); /* Brilho da bola */
+}
+
+.joystick-buttons {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    display: flex;
+    gap: 8px;
+}
+
+.button.red {
+    width: 15px;
+    height: 15px;
+    background-color: var(--retro-red);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 49, 49, 0.8);
+}
+
+/* --- Títulos e Textos --- */
+.retro-title {
+    font-size: 4rem;
+    color: var(--text-color);
+    text-shadow:
+        0 0 10px var(--retro-red),
+        0 0 20px var(--retro-red),
+        0 0 30px var(--retro-red); /* Efeito de brilho neon vermelho */
+    margin: 0 0 20px 0;
+    letter-spacing: 5px;
+}
+
+.info-box {
+    text-align: center;
+}
+
+.data-scientist {
+    font-size: 1.2rem;
+    margin: 0;
+    color: var(--retro-teal); /* Cor verde-água para o rótulo */
+}
+
+.user-name {
+    font-size: 1.8rem;
+    margin: 5px 0 0 0;
+    font-weight: bold;
+    color: var(--text-color);
+    letter-spacing: 2px;
+}
+
+/* Estrelas Simples */
+.stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+        radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+    background-size: 550px 550px, 350px 350px, 250px 250px;
+    background-position: 0 0, 40px 60px, 130px 270px;
+}
